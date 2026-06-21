@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: msvc-customer
+
+  mongodb:
+    uri: mongodb://localhost:27017/customerdb
+
+server:
+  port: 8080

@@ -1,0 +1,171 @@
+openapi: 3.0.1
+info:
+  title: API Customer
+  description: API para la gestión de clientes
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Servidor local
+
+paths:
+  /api/v1/customer/personal:
+    post:
+      summary: Registrar nuevo cliente personal
+      operationId: createCustomerPersonal
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerPersonalCreateRequest'
+      responses:
+        '200':
+          description: Cliente registrado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerCreateResponse'
+        '400':
+          description: Cliente ya registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/customer/business:
+    post:
+      summary: Registrar nuevo cliente empresarial
+      operationId: createCustomerBusiness
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerBusinessCreateRequest'
+      responses:
+        '200':
+          description: Cliente registrado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerCreateResponse'
+        '400':
+          description: Cliente ya registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/customer/{id}:
+    get:
+      summary: Obtener cliente por ID
+      operationId: findClientById
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador único del cliente
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Cliente encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerFoundResponse'
+        '404':
+          description: Cliente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+
+    CustomerBusinessCreateRequest:
+      type: object
+      required:
+        - name
+        - document
+        - company_name
+        - ruc
+      properties:
+        name:
+          type: string
+
+        document:
+          type: integer
+          format: int32
+
+        company_name:
+          type: string
+
+        ruc:
+          type: integer
+          format: int64
+
+    CustomerPersonalCreateRequest:
+      type: object
+      required:
+        - name
+        - document
+      properties:
+        name:
+          type: string
+
+        document:
+          type: integer
+          format: int32
+
+    CustomerCreateResponse:
+      type: object
+      properties:
+        id:
+          type: string
+
+
+    CustomerFoundResponse:
+      type: object
+      properties:
+        type_customer:
+          type: string
+
+    ErrorResponse:
+      type: object
+      x-class-extra-annotation: "@lombok.Builder"
+      properties:
+        code:
+          type: string
+        message:
+          type: array
+          items:
+            type: string
+
+        datetime:
+          type: string
