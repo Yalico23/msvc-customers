@@ -1,9 +1,6 @@
 package com.msvc_customers.app.services.impl;
 
-import com.msvc_customer.app.model.CustomerBusinessCreateRequest;
-import com.msvc_customer.app.model.CustomerCreateResponse;
-import com.msvc_customer.app.model.CustomerFoundResponse;
-import com.msvc_customer.app.model.CustomerPersonalCreateRequest;
+import com.msvc_customer.app.model.*;
 import com.msvc_customers.app.collections.CustomerBusinessCollection;
 import com.msvc_customers.app.collections.CustomerCollection;
 import com.msvc_customers.app.enums.TypeCustomers;
@@ -27,7 +24,6 @@ public class CustomerServiceImpl implements CustomerService {
 
     private final CustomerRepository customerRepository;
     private final CustomerBusinessRepository businessRepository;
-
 
     @Override
     public Mono<CustomerCreateResponse> createBusiness(CustomerBusinessCreateRequest request) {

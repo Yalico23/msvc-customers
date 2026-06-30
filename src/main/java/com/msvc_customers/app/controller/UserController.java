@@ -1,17 +1,13 @@
 package com.msvc_customers.app.controller;
 
 import com.msvc_customer.app.api.ApiApi;
-import com.msvc_customer.app.model.CustomerBusinessCreateRequest;
-import com.msvc_customer.app.model.CustomerCreateResponse;
-import com.msvc_customer.app.model.CustomerFoundResponse;
-import com.msvc_customer.app.model.CustomerPersonalCreateRequest;
+import com.msvc_customer.app.model.*;
 import com.msvc_customers.app.services.CustomerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ServerWebExchange;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Slf4j
